@@ -1,0 +1,4 @@
+dataset,preprocessing_mode,sample_count,accuracy,macro_f1,predicted_M,predicted_N,predicted_O,predicted_M_N_O_fraction
+kaggle_sanity,full_image_offline_equivalent,29,1.0,1.0,1,1,1,0.10344827586206896
+local_camera,full_image_offline_equivalent,145,0.0896551724137931,0.055420815040394825,1,48,63,0.7724137931034483
+local_camera,live_center_roi_65_percent,145,0.1103448275862069,0.05907441016333938,8,29,33,0.4827586206896552
