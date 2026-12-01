@@ -107,14 +107,15 @@ def get_selected_model() -> tuple[str, Path]:
 
     # Use the saved absolute path when available. The relative fallback keeps
     # the launcher usable if the project folder has been moved.
+    # The run folder name comes from the saved path, so this follows whichever
+    # run (split strategy) the notebook selected.
+    if model_name not in ("Baseline CNN", "MobileNetV3-Small"):
+        raise ValueError(f"Unsupported selected model: {model_name!r}")
+
     if saved_path.is_file():
         checkpoint_path = saved_path
-    elif model_name == "Baseline CNN":
-        checkpoint_path = CHECKPOINT_DIR / "baseline_cnn_run_01" / "best_model.pt"
-    elif model_name == "MobileNetV3-Small":
-        checkpoint_path = CHECKPOINT_DIR / "mobilenet_classifier_run_01" / "best_model.pt"
     else:
-        raise ValueError(f"Unsupported selected model: {model_name!r}")
+        checkpoint_path = CHECKPOINT_DIR / saved_path.parent.name / saved_path.name
 
     if not checkpoint_path.is_file():
         raise FileNotFoundError(f"Selected model checkpoint was not found: {checkpoint_path}")
