@@ -100,12 +100,14 @@ def _selected_model(project_root: Path) -> tuple[str, Path]:
 
     model_name = selection.get("Selected model")
     recorded_path = Path(selection.get("Checkpoint path", ""))
-    fallback = {
-        "Baseline CNN": project_root / "artifacts" / "checkpoints" / "baseline_cnn_run_01" / "best_model.pt",
-        "MobileNetV3-Small": project_root / "artifacts" / "checkpoints" / "mobilenet_classifier_run_01" / "best_model.pt",
-    }.get(model_name)
-    if fallback is None:
+    if model_name not in {"Baseline CNN", "MobileNetV3-Small"}:
         raise ValueError(f"Unsupported selected model: {model_name!r}")
+    # If the project folder moved, look for the same run folder under this
+    # project's checkpoints, so it follows whichever run the notebook selected.
+    fallback = (
+        project_root / "artifacts" / "checkpoints"
+        / recorded_path.parent.name / recorded_path.name
+    )
 
     checkpoint_path = recorded_path if recorded_path.is_file() else fallback
     if not checkpoint_path.is_file():
